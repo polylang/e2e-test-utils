@@ -60,11 +60,11 @@ export async function switchToUser( user, admin, requestUtils ) {
 	await page.getByRole( 'button', { name: 'Log In' } ).click();
 	await page.waitForURL( '**/wp-admin/**' );
 
-	await expect(
-		page.getByRole( 'menuitem', {
-			name: `Howdy, ${ user.username }`,
-		} )
-	).toBeVisible();
+	// Since WP 7.2, the "Howdy, {username}" greeting moved to the hidden `user-info`
+	// submenu node, so assert on the top-level admin bar item instead.
+	const myAccount = page.locator( '#wp-admin-bar-my-account' );
+	await expect( myAccount ).toBeVisible();
+	await expect( myAccount ).toContainText( user.username );
 
 	await page.waitForFunction( () => window?.wp?.data && window?.wp?.blocks );
 	await page.evaluate( () => {
