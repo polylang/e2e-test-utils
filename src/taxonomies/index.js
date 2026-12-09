@@ -9,6 +9,7 @@
  * @property {number} id          Term ID.
  * @property {string} name        Term name.
  * @property {string} slug        Term slug.
+ * @property {string} link        Term link (permalink).
  * @property {string} taxonomy    Taxonomy slug.
  * @property {string} description Term description.
  * @property {number} parent      Parent term ID (0 when the term has no parent).

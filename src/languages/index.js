@@ -6,25 +6,40 @@
  * A language as returned by the `/pll/v1/languages` endpoint.
  *
  * @typedef {Object} Language
- * @property {number}  term_id          Term ID of the language.
- * @property {string}  slug             Language slug.
- * @property {string}  name             Language name.
- * @property {string}  locale           Language locale (e.g. `en_US`).
- * @property {boolean} is_rtl           Whether the language is right-to-left.
- * @property {string}  flag_code        Flag code of the language.
- * @property {number}  [page_on_front]  ID of the page on front for the language.
- * @property {number}  [page_for_posts] ID of the page for posts for the language.
- * @property {number}  [term_group]     Term group (order) of the language.
+ * @property {number}  term_id        Term ID of the language.
+ * @property {string}  slug           Language slug.
+ * @property {string}  name           Language name.
+ * @property {string}  locale         Language locale (e.g. `en_US`).
+ * @property {boolean} is_rtl         Whether the language is right-to-left.
+ * @property {string}  flag_code      Flag code of the language.
+ * @property {number}  page_on_front  ID of the page on front for the language.
+ * @property {number}  page_for_posts ID of the page for posts for the language.
+ * @property {number}  term_group     Term group (order) of the language.
  */
 
 /**
- * A single item of a `/wp/v2/batch` response: the response of one batched request,
- * i.e. the resource itself on success, or an error object on failure.
+ * Response of a DELETE request on `/pll/v1/languages`: the standard WP REST
+ * delete response wrapping the deleted language.
  *
- * @typedef {Object} BatchResponse
- * @property {string} [code]    Machine-readable code when the batched request failed.
- * @property {string} [message] Human-readable message when the batched request failed.
- * @property {Object} [data]    Response data of the batched request.
+ * @typedef {Object} DeletedLanguage
+ * @property {boolean}  deleted  Whether the language was deleted (always true on success).
+ * @property {Language} previous The language as it was before deletion.
+ */
+
+/**
+ * An error object returned for a failed request inside a `/wp/v2/batch` call.
+ *
+ * @typedef {Object} BatchError
+ * @property {string} code    Machine-readable error code.
+ * @property {string} message Human-readable error message.
+ * @property {Object} [data]  Additional error data (usually contains the HTTP `status`).
+ */
+
+/**
+ * A single item of a `/wp/v2/batch` response: the response of one batched
+ * request on success (here, a DeletedLanguage), or a BatchError on failure.
+ *
+ * @typedef {DeletedLanguage|BatchError} BatchResponse
  */
 
 const BASE_PATH = '/pll/v1/languages';
@@ -88,7 +103,7 @@ export async function createLanguage( requestUtils, locale, args = {} ) {
  *
  * @param {RequestUtils} requestUtils Gutenberg request utils object.
  * @param {string}       slug         Language slug to delete.
- * @return {Promise<Language>} Request promise resolving to the deleted language.
+ * @return {Promise<DeletedLanguage>} Request promise resolving to the delete response (deleted flag and previous language).
  */
 export async function deleteLanguage( requestUtils, slug ) {
 	return requestUtils.rest( {
