@@ -15,7 +15,6 @@
  * @property {number}  [page_on_front]  ID of the page on front for the language.
  * @property {number}  [page_for_posts] ID of the page for posts for the language.
  * @property {number}  [term_group]     Term group (order) of the language.
- * @property {boolean} [no_default_cat] Whether the default category is created for the language.
  */
 
 /**
