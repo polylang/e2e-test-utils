@@ -33,7 +33,9 @@ jobs:
         registry-url: https://registry.npmjs.org
 
     - name: Install dependencies
-      run: npm ci --omit=peer
+      # Peer dependencies are installed too: the build generates .d.ts files
+      # from the JSDoc in src/, which requires the peers' type declarations.
+      run: npm ci
 
     - name: Set bleeding edge version
       if: github.event_name == 'workflow_dispatch'

@@ -1,0 +1,17 @@
+{
+	// Declaration-only build: reads the JSDoc in src/ and emits build/*.d.ts.
+	// Source files stay JavaScript; no type-checking of the JS is performed.
+	"compilerOptions": {
+		"allowJs": true,
+		"declaration": true,
+		"emitDeclarationOnly": true,
+		"outDir": "build",
+		"rootDir": "src",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"target": "es2022",
+		"types": [ "node" ],
+		"skipLibCheck": true
+	},
+	"include": [ "src/**/*.js" ]
+}
