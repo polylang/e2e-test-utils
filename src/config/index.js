@@ -6,6 +6,12 @@ const STORAGE_STATE_PATH =
 	process.env.STORAGE_STATE_PATH ||
 	path.join( process.cwd(), 'artifacts/storage-states/admin.json' );
 
+/**
+ * Returns a Playwright configuration ready for Polylang e2e tests.
+ *
+ * @param {Partial<import('@playwright/test').PlaywrightTestConfig> & { wpCliCommand?: string }} [options] Options merged over the defaults: any `defineConfig` option, plus `wpCliCommand` to override the base `wp-env run …` command.
+ * @return {import('@playwright/test').PlaywrightTestConfig} The Playwright config.
+ */
 export function getPlaywrightConfig( options = {} ) {
 	const {
 		wpCliCommand,

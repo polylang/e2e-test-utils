@@ -30,10 +30,9 @@ jobs:
         node-version: 22
 
     - name: Install dependencies
-      run: npm ci --omit=peer
-
-    - name: Install peer dependencies
-      run: npm install @playwright/test @wordpress/e2e-test-utils-playwright
+      # Peer dependencies are installed too: the build generates .d.ts files
+      # from the JSDoc in src/, which requires the peers' type declarations.
+      run: npm ci
 
     - name: Run ESLint
       run: npm run lint:js
@@ -53,10 +52,7 @@ jobs:
         node-version: 22
 
     - name: Install dependencies
-      run: npm ci --omit=peer
-
-    - name: Install peer dependencies
-      run: npm install @playwright/test @wordpress/e2e-test-utils-playwright
+      run: npm ci
 
     - name: Build package
       run: npm run build

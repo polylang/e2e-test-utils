@@ -2,6 +2,12 @@
  * @typedef {import('@wordpress/e2e-test-utils-playwright').RequestUtils} RequestUtils
  */
 
+/**
+ * Plugin settings as returned by the `/pll/v1/settings` endpoint: a map of setting keys to their values.
+ *
+ * @typedef {Record<string, unknown>} Settings
+ */
+
 const BASE_PATH = '/pll/v1/settings';
 
 let schema;
@@ -10,7 +16,7 @@ let schema;
  * Returns all plugin settings.
  *
  * @param {RequestUtils} requestUtils Gutenberg request utils object.
- * @return {Promise} Request promise with the settings values when fulfilled.
+ * @return {Promise<Settings>} Request promise resolving to the settings values.
  */
 export async function getSettings( requestUtils ) {
 	return requestUtils.rest( {
@@ -24,8 +30,8 @@ export async function getSettings( requestUtils ) {
  *
  * @param {RequestUtils} requestUtils Gutenberg request utils object.
  * @param {string}       settingKey   Setting key.
- * @param {*}            settingValue Setting value.
- * @return {Promise} Request promise.
+ * @param {unknown}      settingValue Setting value.
+ * @return {Promise<Settings>} Request promise resolving to the updated settings.
  */
 export async function setSetting( requestUtils, settingKey, settingValue ) {
 	return requestUtils.rest( {
@@ -44,7 +50,7 @@ export async function setSetting( requestUtils, settingKey, settingValue ) {
  * Resets all plugin settings to default values.
  *
  * @param {RequestUtils} requestUtils Gutenberg request utils object.
- * @return {Promise} Request promise.
+ * @return {Promise<Settings>} Request promise resolving to the reset settings.
  */
 export async function resetAllSettings( requestUtils ) {
 	if ( ! schema ) {
