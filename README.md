@@ -154,12 +154,13 @@ Deletes all terms within a specific taxonomy.
 
 #### 🔗 Translation Management Functions
 
-##### `saveTermTranslations( requestUtils, id, translations )`
+##### `saveTermTranslations( requestUtils, id, translations, taxonomy )`
 Saves the translations for a term.
 - **Parameters:**
   - `requestUtils`: Gutenberg request utils object
   - `id`: Term ID
   - `translations`: Map of language codes to term IDs. Example: `{ en: 10, fr: 22 }`. Defaults to `{}`.
+  - `taxonomy`: REST taxonomy slug (`categories`, `tags`, …). Defaults to `categories`.
 - **Returns:** Promise resolving to the REST API response
 
 #### 📄 XLIFF Export Functions
