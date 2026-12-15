@@ -48,18 +48,20 @@ export async function saveTranslations( requestUtils, id, translations = {} ) {
 /**
  * Saves the translations for a term.
  *
- * @param {RequestUtils} requestUtils      Utility object for making REST API requests.
- * @param {number}       id                Term ID.
- * @param {Object}       [translations={}] Map of language codes to term IDs. Example: { en: 10, fr: 22 }.
+ * @param {RequestUtils} requestUtils            Utility object for making REST API requests.
+ * @param {number}       id                      Term ID.
+ * @param {Object}       [translations={}]       Map of language codes to term IDs. Example: { en: 10, fr: 22 }.
+ * @param {string}       [taxonomy='categories'] REST taxonomy slug (`categories`, `tags`, …).
  * @return {Promise<Term>} Request promise resolving to the updated term.
  */
 export async function saveTermTranslations(
 	requestUtils,
 	id,
-	translations = {}
+	translations = {},
+	taxonomy = 'categories'
 ) {
 	return requestUtils.rest( {
-		path: `/wp/v2/categories/${ id }`,
+		path: `/wp/v2/${ taxonomy }/${ id }`,
 		method: 'POST',
 		data: {
 			translations,
